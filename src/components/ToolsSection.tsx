@@ -168,22 +168,25 @@ const ToolsSection: React.FC = () => {
 
   return (
     <section id="tools" className="section-padding overflow-hidden">
-      <div className="editorial-container space-y-3">
+      <div className="editorial-container text-left space-y-2">
         <span className="label">Tools &amp; Stack</span>
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-fg">
-          Tools I use daily.
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-fg">
+          Tools I use <span className="text-muted">daily.</span>
         </h2>
+        <p className="text-sm text-muted max-w-xl leading-relaxed">
+          A daily toolkit for shaping ideas, designing with intent, and bringing products to life.
+        </p>
       </div>
 
-      {/* Unwrapped Continuous Sliding Track of Real-World Logos (Black in Light Mode, Crisp White in Dark Mode) */}
-      <div className="mt-8 w-full overflow-hidden py-4">
-        <div className="animate-marquee flex items-center gap-12 sm:gap-16">
+      {/* A framed ribbon of tools keeps the logos distinct without turning them into tiles */}
+      <div className="mt-8 w-full overflow-hidden border-y border-border py-5 sm:py-6">
+        <div className="animate-marquee flex items-center gap-10 sm:gap-14">
           {marqueeItems.map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}
-              className="inline-flex items-center gap-3 shrink-0 select-none text-fg hover:scale-110 transition-transform duration-200 cursor-default"
+              className="inline-flex items-center gap-3 shrink-0 select-none text-fg/80 hover:text-fg transition-colors duration-200 cursor-default"
             >
-              <span className="inline-flex items-center justify-center text-fg">
+              <span className="inline-flex items-center justify-center text-fg/80">
                 {item.svg}
               </span>
               <span className="text-sm sm:text-base font-bold text-fg tracking-tight">

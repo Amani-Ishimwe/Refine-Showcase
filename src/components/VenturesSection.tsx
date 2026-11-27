@@ -10,76 +10,40 @@ interface VenturesSectionProps {
 const VenturesSection: React.FC<VenturesSectionProps> = ({ compact = false }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const totalItems = VENTURES_INITIATIVES.length;
-
-  const handlePrev = () => {
-    setActiveIndex((index) => Math.max(0, index - 1));
-  };
-
-  const handleNext = () => {
-    setActiveIndex((index) => Math.min(totalItems - 1, index + 1));
-  };
-
   return (
     <section id="ventures" className="section-padding overflow-hidden">
       <div className="editorial-container space-y-8 sm:space-y-10">
-        {/* Section Header with Carousel Arrows and Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
-          <div className="space-y-2 max-w-2xl">
-            <span className="label">01 · Ventures & Initiatives</span>
-            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-fg leading-[1.12]">
-              Building things that move ideas into reality.
-            </h2>
-            <p className="text-xs sm:text-sm text-muted leading-relaxed">
-              Ambitious initiatives designed to solve meaningful problems through technology, thoughtful design, and practical innovation.
-            </p>
-          </div>
-
-          {/* Right Header Navigation & Carousel Controls */}
-          <div className="flex items-center gap-3 shrink-0 self-start lg:self-auto">
-            {compact && (
-              <Link to="/initiatives" className="skeuo-btn-secondary">
-                <span>All Initiatives</span>
-                <span>→</span>
-              </Link>
-            )}
-
-            {/* Slide Index Counter */}
-            <div className="skeuo-inset h-9 px-3 flex items-center justify-center text-xs text-muted font-bold">
-              <span className="text-fg">{String(activeIndex + 1).padStart(2, '0')}</span>
-              <span className="mx-1 opacity-40">/</span>
-              <span>{String(totalItems).padStart(2, '0')}</span>
-            </div>
-
-            {/* Navigation Buttons (Uniform h-9 button height, no shadows) */}
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={activeIndex === 0}
-                className="skeuo-btn-secondary h-9 w-9 p-0 flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
-                aria-label="Previous venture"
-                title="Previous slide"
-              >
-                <span>←</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={activeIndex === totalItems - 1}
-                className="skeuo-btn-secondary h-9 w-9 p-0 flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
-                aria-label="Next venture"
-                title="Next slide"
-              >
-                <span>→</span>
-              </button>
-            </div>
-          </div>
+        <div className="text-left max-w-2xl space-y-3">
+          <span className="label">01 · Ventures &amp; Initiatives</span>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg leading-tight">
+            Building things that move ideas into reality.
+          </h2>
+          <p className="text-sm text-muted leading-relaxed">
+            Ambitious initiatives designed to solve meaningful problems through technology, thoughtful design, and practical innovation.
+          </p>
         </div>
 
-        {/* Show one featured initiative at a time to keep the page focused */}
-        <div className="pt-1">
-          <VentureCarouselCard venture={VENTURES_INITIATIVES[activeIndex]} isActive />
+        <div className="flex flex-col items-center gap-4">
+          <div role="tablist" aria-label="Choose a venture" className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-b border-border">
+            {VENTURES_INITIATIVES.map((venture, index) => (
+              <button
+                key={venture.id}
+                type="button"
+                role="tab"
+                aria-selected={activeIndex === index}
+                onClick={() => setActiveIndex(index)}
+                className={`px-1 pb-3 text-sm transition-colors ${activeIndex === index ? 'border-b-2 border-[#38bdf8] text-fg font-bold' : 'text-muted hover:text-fg'}`}
+              >
+                <span className="text-[10px] font-mono mr-2 opacity-60">0{index + 1}</span>{venture.name}
+              </button>
+            ))}
+          </div>
+          {compact && <Link to="/initiatives" className="text-xs text-muted hover:text-fg">All initiatives →</Link>}
+        </div>
+
+        {/* One selected venture is featured below the compact three-item index */}
+        <div className="flex justify-center pt-1">
+          <VentureCarouselCard venture={VENTURES_INITIATIVES[activeIndex]} />
         </div>
       </div>
     </section>
@@ -88,7 +52,6 @@ const VenturesSection: React.FC<VenturesSectionProps> = ({ compact = false }) =>
 
 interface VentureCarouselCardProps {
   venture: VentureInitiativeItem;
-  isActive: boolean;
 }
 
 const VentureCarouselCard: React.FC<VentureCarouselCardProps> = ({ venture }) => {
