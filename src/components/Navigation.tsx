@@ -87,11 +87,11 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
         />
       </div>
 
-      <header className="fixed top-3 sm:top-5 left-0 right-0 z-50 px-3 sm:px-6">
+      <header className="fixed top-2.5 sm:top-5 left-0 right-0 z-50 px-2.5 sm:px-6">
         <div className="max-w-6xl mx-auto">
           {/* Top Navbar Row matching Photo 2: Left Logo+Name, Right Theme-Toggle + Pill Container (Book a call + 2-line menu) */}
           <div
-            className={`glass-pill rounded-full px-2.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ${
+            className={`glass-pill rounded-full px-2 sm:px-5 py-1 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-3 transition-all duration-300 ${
               scrolled
                 ? 'shadow-lg border-border-strong/40 backdrop-blur-xl'
                 : 'shadow-sm border-border'
@@ -100,34 +100,34 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
             {/* Left: App Grid Icon / Logo + Brand Name */}
             <Link
               to="/"
-              className="group flex items-center gap-2 sm:gap-3 shrink-0 focus:outline-none"
+              className="group flex items-center gap-1.5 sm:gap-3 shrink-0 focus:outline-none min-w-0"
               aria-label="Ishimwe Amani Samuel — Home"
             >
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-fg text-bg flex items-center justify-center p-1 shrink-0 overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-200">
+              <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-fg text-bg flex items-center justify-center p-1 shrink-0 overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-200">
                 <img
                   src="/logo.png"
                   alt="Amani Samuel Logo"
                   className="w-full h-full object-contain invert dark:invert-0"
                 />
               </div>
-              <span className="text-xs sm:text-base font-bold tracking-tight text-fg font-sans whitespace-nowrap">
+              <span className="text-[10px] min-[360px]:text-xs sm:text-base font-bold tracking-tight text-fg font-sans whitespace-nowrap">
                 AMANI SAMUEL
               </span>
             </Link>
 
             {/* Right: Theme Toggle Icon + Pill Container (Book a call + 2-line menu icon) */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
               {/* Enlarged Prominent Tactile Theme Toggle Button */}
               <button
                 onClick={toggleTheme}
                 type="button"
-                className="skeuo-btn-secondary w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center cursor-pointer text-fg transition-all duration-200 hover:scale-105 active:scale-95 shrink-0 shadow-sm"
+                className="skeuo-btn-secondary w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center cursor-pointer text-fg transition-all duration-200 hover:scale-105 active:scale-95 shrink-0 shadow-sm"
                 aria-label={currentTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
                 title={currentTheme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
               >
                 {currentTheme === 'light' ? (
                   <svg
-                    className="w-5 h-5 sm:w-[22px] sm:h-[22px] transition-transform duration-200 hover:rotate-12"
+                    className="w-4 h-4 sm:w-[22px] sm:h-[22px] transition-transform duration-200 hover:rotate-12"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -139,7 +139,7 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
                   </svg>
                 ) : (
                   <svg
-                    className="w-5 h-5 sm:w-[22px] sm:h-[22px] transition-transform duration-200 hover:rotate-45"
+                    className="w-4 h-4 sm:w-[22px] sm:h-[22px] transition-transform duration-200 hover:rotate-45"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -161,12 +161,12 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
               </button>
 
               {/* Pill Container from Photo 2: Book a call + 2-line menu icon */}
-              <div className="bg-[#121214] text-white dark:bg-[#1a1a1e] rounded-full p-1 pl-3 sm:pl-4 flex items-center gap-1.5 sm:gap-2.5 shadow-sm border border-white/10 shrink-0">
+              <div className="bg-[#121214] text-white dark:bg-[#1a1a1e] rounded-full p-1 pl-2.5 sm:pl-4 flex items-center gap-1 sm:gap-2.5 shadow-sm border border-white/10 shrink-0">
                 <a
                   href={PROFILE_CONFIG.contact.bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs sm:text-sm font-bold tracking-tight text-white hover:text-white/80 transition-colors py-1 shrink-0 whitespace-nowrap"
+                  className="text-[10px] min-[360px]:text-xs sm:text-sm font-bold tracking-tight text-white hover:text-white/80 transition-colors py-1 shrink-0 whitespace-nowrap"
                 >
                   Book a call
                 </a>
@@ -177,9 +177,9 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
                   onClick={() => setIsOpen(!isOpen)}
                   aria-expanded={isOpen}
                   aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-200 flex items-center justify-center cursor-pointer shrink-0 active:scale-90"
+                  className="w-7 h-7 min-[360px]:w-8 min-[360px]:h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-200 flex items-center justify-center cursor-pointer shrink-0 active:scale-90"
                 >
-                  <div className="flex flex-col gap-1 w-3.5 sm:w-4 items-center justify-center">
+                  <div className="flex flex-col gap-1 w-3 sm:w-4 items-center justify-center">
                     <span
                       className={`h-[1.5px] w-full bg-white rounded-full transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen ? 'rotate-45 translate-y-[2.75px]' : ''
@@ -206,22 +206,22 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
                 aria-hidden="true"
               />
 
-              <div className="mt-2 skeuo-card p-5 sm:p-7 max-h-[85vh] overflow-y-auto space-y-6 shadow-2xl rounded-3xl animate-drawer-in">
-                <div className="flex items-center justify-between pb-3 border-b border-border">
-                  <span className="text-[11px] uppercase tracking-widest text-muted font-bold">
-                    Navigation Directory
-                  </span>
+              <div className="mt-2 bg-bg/95 backdrop-blur-2xl border border-border-strong/70 p-5 sm:p-7 max-h-[82vh] overflow-y-auto space-y-5 shadow-2xl rounded-2xl animate-drawer-in">
+                <div className="flex items-center justify-between pb-4 border-b border-border">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-sm font-bold text-fg">Explore</span>
+                    <span className="font-mono text-[10px] text-muted">00 / {String(NAV_LINKS.length).padStart(2, '0')}</span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="text-xs font-bold text-muted hover:text-fg cursor-pointer p-1 rounded-md hover:bg-surface transition-colors"
+                    className="text-[11px] text-muted hover:text-fg cursor-pointer px-2 py-1 transition-colors"
                   >
-                    Close ✕
+                    Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
 
-                {/* Main Links Grid with Cascading Staggered Entrance */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                <nav aria-label="Main navigation" className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
                   {NAV_LINKS.map((link, idx) => {
                     const active = isActive(link.path);
                     return (
@@ -229,47 +229,35 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
                         key={link.name}
                         to={link.path}
                         onClick={() => setIsOpen(false)}
-                        style={{ animationDelay: `${idx * 28}ms` }}
-                        className={`animate-nav-item p-3.5 rounded-xl flex items-center justify-between text-xs sm:text-sm transition-all hover:scale-[1.01] active:scale-[0.99] ${
-                          active
-                            ? 'skeuo-btn font-bold shadow-md'
-                            : 'skeuo-inset text-fg hover:opacity-90 font-medium'
-                        }`}
+                        style={{ animationDelay: `${idx * 24}ms` }}
+                        aria-current={active ? 'page' : undefined}
+                        className={`animate-nav-item group flex items-center gap-4 py-3 border-b border-border transition-colors ${active ? 'text-fg' : 'text-muted hover:text-fg'}`}
                       >
-                        <span>{link.name}</span>
-                        <span>→</span>
+                        <span className={`font-mono text-[10px] ${active ? 'text-[#38bdf8]' : 'text-subtle group-hover:text-[#38bdf8]'}`}>{String(idx + 1).padStart(2, '0')}</span>
+                        <span className="flex-1 text-sm sm:text-base font-semibold">{link.name}</span>
+                        <span className="text-xs opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 transition-all" aria-hidden="true">↗</span>
                       </Link>
                     );
                   })}
-                </div>
+                </nav>
 
-                {/* Quick Actions & Secondary Routes with Staggered Entrance */}
-                <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-border text-xs">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[11px]">
                   {[
-                    { name: 'Pricing Packages', path: '/pricing' },
-                    { name: 'Ventures & Studios', path: '/ventures' },
+                    { name: 'Pricing', path: '/pricing' },
+                    { name: 'Studios', path: '/ventures' },
                     { name: 'Writing', path: '/writing/doc-skill' },
-                    { name: 'About Me', path: '/about' },
-                  ].map((action, i) => (
-                    <Link
-                      key={action.name}
-                      to={action.path}
-                      onClick={() => setIsOpen(false)}
-                      style={{ animationDelay: `${260 + i * 35}ms` }}
-                      className="animate-nav-item skeuo-btn-secondary px-3 py-1.5 text-[11px] hover:scale-105 active:scale-95 transition-transform"
-                    >
-                      {action.name}
+                    { name: 'About', path: '/about' },
+                  ].map((action) => (
+                    <Link key={action.name} to={action.path} onClick={() => setIsOpen(false)} className="text-muted hover:text-fg transition-colors">
+                      {action.name} <span aria-hidden="true">↗</span>
                     </Link>
                   ))}
                 </div>
 
-                {/* Bottom Contact + Socials */}
-                <div className="pt-3 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="text-xs text-muted flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
-                    <span>
-                      Kigali, Rwanda · <strong className="text-fg font-bold">Available for Select Projects</strong>
-                    </span>
+                <div className="pt-4 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="text-[11px] text-muted flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    Kigali, Rwanda <span className="opacity-40">/</span> Available for select projects
                   </div>
                   <SocialLinks variant="compact" />
                 </div>
