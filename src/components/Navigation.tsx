@@ -121,17 +121,17 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
               <button
                 onClick={toggleTheme}
                 type="button"
-                className="skeuo-btn-secondary w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center cursor-pointer text-fg transition-all duration-200 hover:scale-105 active:scale-95 shrink-0 shadow-sm"
+                className="skeuo-btn-secondary !w-9 !h-9 !min-w-9 !p-0 sm:!w-11 sm:!h-11 rounded-full flex items-center justify-center cursor-pointer text-fg transition-all duration-200 hover:scale-105 active:scale-95 shrink-0 shadow-sm relative z-10"
                 aria-label={currentTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
                 title={currentTheme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
               >
                 {currentTheme === 'light' ? (
                   <svg
-                    className="w-4 h-4 sm:w-[22px] sm:h-[22px] transition-transform duration-200 hover:rotate-12"
+                    className="w-4 h-4 sm:w-[22px] sm:h-[22px] shrink-0 transition-transform duration-200 hover:rotate-12"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.2"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
@@ -139,11 +139,11 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
                   </svg>
                 ) : (
                   <svg
-                    className="w-4 h-4 sm:w-[22px] sm:h-[22px] transition-transform duration-200 hover:rotate-45"
+                    className="w-4 h-4 sm:w-[22px] sm:h-[22px] shrink-0 transition-transform duration-200 hover:rotate-45"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.2"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
