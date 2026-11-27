@@ -95,10 +95,10 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Equal-Height 4-Pillar Credibility Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+      {/* Credibility points as one divided strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-border">
         {CREDIBILITY_HIGHLIGHTS.map((item) => (
-          <div key={item.id} className="skeuo-card p-5 h-full flex flex-col justify-between space-y-2">
+          <div key={item.id} className="py-4 sm:py-5 px-4 first:pl-0 lg:border-r lg:border-border lg:last:border-r-0">
             <div className="space-y-1">
               <span className="text-[10px] uppercase tracking-widest text-muted font-bold block">
                 {item.label}

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { VENTURES_INITIATIVES, BOOKING_URL } from '../constants';
 import { VentureInitiativeItem } from '../types';
@@ -8,46 +8,16 @@ interface VenturesSectionProps {
 }
 
 const VenturesSection: React.FC<VenturesSectionProps> = ({ compact = false }) => {
-  const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const totalItems = VENTURES_INITIATIVES.length;
 
-  const handleScroll = () => {
-    if (!carouselRef.current) return;
-    const container = carouselRef.current;
-    const scrollLeft = container.scrollLeft;
-    const itemWidth = container.firstElementChild
-      ? (container.firstElementChild as HTMLElement).offsetWidth + 24
-      : container.offsetWidth;
-    const newIndex = Math.round(scrollLeft / itemWidth);
-    if (newIndex >= 0 && newIndex < totalItems && newIndex !== activeIndex) {
-      setActiveIndex(newIndex);
-    }
-  };
-
-  const scrollToIndex = (index: number) => {
-    if (!carouselRef.current) return;
-    const container = carouselRef.current;
-    const targetElement = container.children[index] as HTMLElement | undefined;
-    if (targetElement) {
-      const scrollPosition = targetElement.offsetLeft - container.offsetLeft - 16;
-      container.scrollTo({
-        left: Math.max(0, scrollPosition),
-        behavior: 'smooth',
-      });
-      setActiveIndex(index);
-    }
-  };
-
   const handlePrev = () => {
-    const prev = Math.max(0, activeIndex - 1);
-    scrollToIndex(prev);
+    setActiveIndex((index) => Math.max(0, index - 1));
   };
 
   const handleNext = () => {
-    const next = Math.min(totalItems - 1, activeIndex + 1);
-    scrollToIndex(next);
+    setActiveIndex((index) => Math.min(totalItems - 1, index + 1));
   };
 
   return (
@@ -107,19 +77,9 @@ const VenturesSection: React.FC<VenturesSectionProps> = ({ compact = false }) =>
           </div>
         </div>
 
-        {/* Horizontal Carousel Track matching the Reference Photo */}
-        <div
-          ref={carouselRef}
-          onScroll={handleScroll}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 pt-1 px-1 no-scrollbar"
-        >
-          {VENTURES_INITIATIVES.map((venture, idx) => (
-            <VentureCarouselCard
-              key={venture.id}
-              venture={venture}
-              isActive={activeIndex === idx}
-            />
-          ))}
+        {/* Show one featured initiative at a time to keep the page focused */}
+        <div className="pt-1">
+          <VentureCarouselCard venture={VENTURES_INITIATIVES[activeIndex]} isActive />
         </div>
       </div>
     </section>

@@ -53,7 +53,7 @@ const Services: React.FC<ServicesProps> = () => {
           </div>
         </div>
 
-        {/* PART 1: 7 SERVICE CATEGORIES (Equal Height Cards) */}
+        {/* Service categories as a compact index */}
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-3 border-b border-border">
             <h3 className="text-lg sm:text-xl font-bold text-fg">
@@ -64,38 +64,23 @@ const Services: React.FC<ServicesProps> = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <div className="border-t border-border">
             {SERVICE_CATEGORIES.map((category) => (
               <Link
                 key={category.id}
                 to={`/services/${category.id}`}
-                className="skeuo-card p-5 sm:p-6 h-full flex flex-col justify-between space-y-4 hover:-translate-y-0.5 transition-transform"
+                className="group grid grid-cols-[2.5rem_1fr_auto] sm:grid-cols-[3rem_minmax(0,1fr)_minmax(9rem,0.6fr)_auto] gap-3 sm:gap-6 items-center py-4 border-b border-border hover:bg-surface/50 transition-colors"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-xs text-muted font-bold">
-                    <span>{category.number}</span>
-                    <span className="skeuo-inset px-2.5 py-0.5 text-[10px] text-fg">
-                      {category.estimatedTimeline}
-                    </span>
-                  </div>
-                  <h4 className="text-base sm:text-lg font-bold text-fg line-clamp-1">
-                    {category.title}
-                  </h4>
-                  <p className="text-xs text-muted leading-snug line-clamp-2">
-                    {category.shortSummary}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-border flex items-center justify-between text-xs font-bold text-fg">
-                  <span>{category.startingPriceNote}</span>
-                  <span>Explore →</span>
-                </div>
+                <span className="font-mono text-xs text-muted">{category.number}</span>
+                <span><span className="block text-base font-bold text-fg group-hover:translate-x-1 transition-transform">{category.title}</span><span className="block text-xs text-muted mt-1">{category.shortSummary}</span></span>
+                <span className="hidden sm:block text-xs text-muted">{category.estimatedTimeline}<br /><span className="text-fg">{category.startingPriceNote}</span></span>
+                <span className="text-sm text-muted group-hover:text-fg">↗</span>
               </Link>
             ))}
           </div>
         </div>
 
-        {/* PART 2: 6 PACKAGES & PRICING (Equal Height Cards + Sky Blue Flagship Highlight) */}
+        {/* Pricing as one comparison sheet, with one highlighted package */}
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-border">
             <h3 className="text-lg sm:text-xl font-bold text-fg">
@@ -121,16 +106,14 @@ const Services: React.FC<ServicesProps> = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <div className="border-t border-border">
             {SERVICE_PACKAGES.map((pkg) => (
-              <div
+              <article
                 key={pkg.id}
-                className={`skeuo-card sky-gradient-subtle p-6 h-full flex flex-col justify-between space-y-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 ${
-                  pkg.isFlagship ? 'ring-2 ring-[#42b4e6]' : ''
-                }`}
+                className={`grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(9rem,0.5fr)_auto] gap-3 sm:gap-6 py-5 border-b border-border ${pkg.isFlagship ? 'sky-gradient-subtle px-4 -mx-4 rounded-xl' : ''}`}
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
                     <span className="text-[11px] uppercase tracking-wider text-muted font-bold">
                       {pkg.number} · {pkg.tagline}
                     </span>
@@ -143,38 +126,26 @@ const Services: React.FC<ServicesProps> = () => {
 
                   <div>
                     <h3 className="text-lg font-bold text-fg">{pkg.name}</h3>
-                    <div className="text-2xl sm:text-3xl font-bold text-fg mt-1">
-                      {formatPrice(pkg.priceUSD, pkg.billingPeriod)}
-                    </div>
-                    <span className="text-[11px] text-muted block mt-0.5 line-clamp-1">
-                      {pkg.bestFor} · {pkg.estimatedDuration}
-                    </span>
                   </div>
 
-                  <ul className="skeuo-inset p-3.5 space-y-1.5 min-h-[138px]">
-                    {pkg.includes.map((item) => (
-                      <li key={item} className="text-xs text-fg flex items-center gap-2">
-                        <span className="text-[#42b4e6] font-bold">✓</span>
-                        <span className="truncate">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-xs text-muted leading-relaxed">{pkg.includes.join(' · ')}</p>
                 </div>
-
-                <div className="pt-2">
+                <div className="sm:self-center">
+                  <div className="text-2xl font-bold text-fg">{formatPrice(pkg.priceUSD, pkg.billingPeriod)}</div>
+                  <span className="text-[11px] text-muted">{pkg.bestFor} · {pkg.estimatedDuration}</span>
+                </div>
+                <div className="sm:self-center">
                   <a
                     href={PROFILE_CONFIG.contact.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-full ${
-                      pkg.isFlagship ? 'sky-btn' : 'skeuo-btn-secondary'
-                    }`}
+                    className={pkg.isFlagship ? 'sky-btn' : 'text-xs text-muted hover:text-fg px-3 py-2 inline-flex items-center gap-1'}
                   >
-                    <span>Book a Call</span>
+                    <span>{pkg.isFlagship ? 'Book a Call' : 'Discuss'}</span>
                     <span>↗</span>
                   </a>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>

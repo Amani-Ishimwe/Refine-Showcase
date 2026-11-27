@@ -44,20 +44,10 @@ const ExperiencePreview: React.FC = () => {
                   <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-fg group-hover:bg-[#38bdf8] transition-colors" />
                 </div>
 
-                {/* Milestone Content Card */}
-                <article className="skeuo-card p-5 sm:p-7 space-y-4 hover:-translate-y-0.5 transition-transform duration-200">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-border/70">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="skeuo-inset px-2.5 py-0.5 text-[10px] uppercase font-bold text-fg tracking-wider">
-                        Milestone {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className="skeuo-inset px-2.5 py-0.5 text-[10px] uppercase font-bold text-muted">
-                        {entry.location}
-                      </span>
-                    </div>
-                    <span className="text-xs font-bold text-fg">
-                      {entry.period}
-                    </span>
+                <article className="py-4 sm:py-5 border-b border-border space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10px] uppercase tracking-wider text-muted">{String(idx + 1).padStart(2, '0')} / {entry.location}</span>
+                    <span className="text-xs font-bold text-fg">{entry.period}</span>
                   </div>
 
                   <div className="space-y-1.5">
@@ -74,7 +64,7 @@ const ExperiencePreview: React.FC = () => {
 
                   {/* Responsibilities / Impact */}
                   {entry.responsibilities && (
-                    <ul className="skeuo-inset p-3 sm:p-3.5 space-y-1">
+                    <ul className="pl-0 space-y-1">
                       {entry.responsibilities.slice(0, 2).map((resp, rIdx) => (
                         <li key={rIdx} className="text-xs text-fg flex items-start gap-2">
                           <span className="text-muted font-bold">▪</span>
@@ -124,70 +114,16 @@ const ExperiencePreview: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            {LEADERSHIP_CLUBS.map((club) => (
-              <article
-                key={club.id}
-                className="skeuo-card p-5 sm:p-7 h-full flex flex-col justify-between space-y-5"
-              >
-                <div className="space-y-4">
-                  {/* Club Image / Thumbnail */}
-                  <div className="relative aspect-16/9 rounded-xl overflow-hidden border border-border bg-surface">
-                    <img
-                      src={club.imageUrl || '/logo.png'}
-                      alt={`${club.name} visual preview`}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top"
-                    />
-                    <div className="absolute top-2.5 right-2.5 glass-pill px-2.5 py-1 rounded-md text-[10px] uppercase font-bold text-fg">
-                      {club.period}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="skeuo-inset px-2.5 py-0.5 text-[10px] uppercase font-bold text-fg">
-                      {club.organization}
-                    </span>
-                    <span className="text-xs text-muted font-bold">
-                      {club.position}
-                    </span>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h4 className="text-xl font-bold text-fg tracking-tight">
-                      {club.name}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                      {club.description}
-                    </p>
-                  </div>
-
-                  {/* Responsibilities list */}
-                  <ul className="skeuo-inset p-3 space-y-1">
-                    {club.responsibilities.slice(0, 2).map((item, i) => (
-                      <li key={i} className="text-xs text-fg flex items-start gap-2">
-                        <span className="text-muted font-bold">▪</span>
-                        <span className="line-clamp-1">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+          <div className="border-t border-border">
+            {LEADERSHIP_CLUBS.map((club, idx) => (
+              <article key={club.id} className="grid grid-cols-1 md:grid-cols-[3rem_minmax(0,1fr)_auto] gap-3 sm:gap-6 items-start py-5 border-b border-border">
+                <span className="font-mono text-xs text-muted pt-1">0{idx + 1}</span>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><h4 className="text-xl font-bold text-fg">{club.name}</h4><span className="text-xs text-muted">{club.organization} · {club.position} · {club.period}</span></div>
+                  <p className="text-sm text-muted leading-relaxed">{club.description}</p>
+                  <p className="text-xs text-fg/80">{club.responsibilities.slice(0, 2).join(' · ')}</p>
                 </div>
-
-                {/* View Club Button */}
-                <div className="pt-3 border-t border-border flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-muted font-bold">
-                    {club.outcomes ? 'Active Leadership' : 'Club Leadership'}
-                  </span>
-                  <a
-                    href={club.clubUrl || BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="skeuo-btn shrink-0"
-                  >
-                    <span>View Club</span>
-                    <span>↗</span>
-                  </a>
-                </div>
+                <a href={club.clubUrl || BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-xs text-muted hover:text-fg px-3 py-2">Explore ↗</a>
               </article>
             ))}
           </div>

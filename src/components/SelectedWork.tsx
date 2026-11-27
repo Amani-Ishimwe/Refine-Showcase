@@ -109,14 +109,14 @@ const SelectedWork: React.FC<SelectedWorkProps> = ({
           })}
         </div>
 
-        {/* Unified Equal-Height Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        {/* Selected pieces shown as an index with a single project visual per row */}
+        <div className="border-t border-border">
           {displayedItems.map((item) => (
             <article
               key={item.id}
-              className="skeuo-card p-5 sm:p-6 h-full flex flex-col justify-between space-y-5 hover:-translate-y-1 transition-all duration-300"
+              className="grid grid-cols-1 md:grid-cols-[minmax(220px,0.9fr)_minmax(0,1.3fr)] gap-5 sm:gap-8 py-6 sm:py-8 border-b border-border"
             >
-              <div className="space-y-4">
+              <div>
                 {/* Visual Thumbnail with Click to Lightbox */}
                 <div
                   role="button"
@@ -146,15 +146,12 @@ const SelectedWork: React.FC<SelectedWorkProps> = ({
                 </div>
 
                 {/* Organization & Category Tag Row */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="skeuo-inset px-2.5 py-1 text-[10px] uppercase tracking-wider font-bold text-fg">
-                    {item.organization}
-                  </span>
-                  <span className="text-xs text-muted font-bold">
-                    {item.category} · {item.year}
-                  </span>
-                </div>
+              </div>
 
+              <div className="flex flex-col justify-center gap-4">
+                <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-muted font-bold">
+                  <span>{item.organization}</span><span>·</span><span>{item.category}</span><span>·</span><span>{item.year}</span>
+                </div>
                 {/* Title & Description */}
                 <div className="space-y-1.5">
                   <h3 className="text-base sm:text-lg font-bold text-fg">
@@ -171,15 +168,7 @@ const SelectedWork: React.FC<SelectedWorkProps> = ({
                   </p>
                 </div>
 
-                {/* Contribution / Role Callout */}
-                <div className="skeuo-inset p-3 space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-muted font-bold block">
-                    Role & Contribution
-                  </span>
-                  <p className="text-xs text-fg font-bold leading-snug line-clamp-2">
-                    {item.roleOrContribution}
-                  </p>
-                </div>
+                <p className="text-xs text-fg/80 leading-relaxed"><span className="text-muted">Contribution / </span>{item.roleOrContribution}</p>
 
                 {/* Unwrapped Technologies / Disciplines */}
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted font-bold">
@@ -190,10 +179,7 @@ const SelectedWork: React.FC<SelectedWorkProps> = ({
                     </React.Fragment>
                   ))}
                 </div>
-              </div>
-
-              {/* Action Row with View Work */}
-              <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={item.externalUrl || item.caseStudyPath || BOOKING_URL}
                   target={item.externalUrl ? '_blank' : undefined}
@@ -204,13 +190,7 @@ const SelectedWork: React.FC<SelectedWorkProps> = ({
                   <span>↗</span>
                 </a>
 
-                <div className="flex items-center gap-2">
-                  {item.caseStudyPath && (
-                    <Link to={item.caseStudyPath} className="skeuo-btn-secondary">
-                      <span>Case Study</span>
-                      <span>→</span>
-                    </Link>
-                  )}
+                {item.caseStudyPath && <Link to={item.caseStudyPath} className="text-xs text-muted hover:text-fg px-3 py-2">Read case study →</Link>}
                 </div>
               </div>
             </article>

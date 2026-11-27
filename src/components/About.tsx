@@ -26,28 +26,26 @@ const About: React.FC<AboutProps> = ({ showFullLink = true }) => {
           )}
         </div>
 
-        {/* Equal-Height 4 Principles Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        {/* Principles as an editorial index, rather than four separate panels */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-border">
           {PHILOSOPHIES.map((item) => (
-            <div
+            <article
               key={item.id}
-              className="skeuo-card p-5 h-full flex flex-col justify-between space-y-4"
+              className="group grid grid-cols-[3rem_1fr] sm:grid-cols-[4.5rem_1fr] gap-3 sm:gap-5 py-5 sm:py-7 border-b border-border md:even:pl-8"
             >
-              <div className="space-y-2">
-                <span className="skeuo-inset px-2.5 py-0.5 text-[10px] text-muted font-bold inline-block">
-                  {item.number}
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-fg">
+              <span className="font-mono text-xs text-muted pt-1">{item.number}</span>
+              <div className="grid sm:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] gap-2 sm:gap-6 items-baseline">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-fg group-hover:translate-x-1 transition-transform">
                   {item.title}
-                </h3>
-                <p className="text-xs text-muted leading-snug line-clamp-2">
-                  {item.shortSummary}
+                  </h3>
+                  <p className="text-sm text-muted leading-relaxed mt-1">{item.shortSummary}</p>
+                </div>
+                <p className="text-xs sm:text-sm text-fg/80 leading-relaxed">
+                  <span className="text-muted">In practice / </span>{item.practicalApplication}
                 </p>
               </div>
-              <span className="text-[11px] text-fg font-bold pt-2 border-t border-border block">
-                {item.practicalApplication}
-              </span>
-            </div>
+            </article>
           ))}
         </div>
       </div>

@@ -37,78 +37,37 @@ const ProductsSection: React.FC<ProductsSectionProps> = ({
           )}
         </div>
 
-        {/* Varied-Span Editorial Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-6 items-stretch">
-          {displayedProducts.map((product) => {
-            const isHalf = product.featuredSpan === 'half';
-            const colSpanClass = isHalf
-              ? 'md:col-span-3 lg:col-span-6'
-              : 'md:col-span-3 lg:col-span-4';
-
+        {/* One visual feature, followed by a clean product index */}
+        <div className="space-y-8">
+          {displayedProducts[0] && (() => {
+            const product = displayedProducts[0];
             return (
-              <article
-                key={product.id}
-                className={`${colSpanClass} skeuo-card p-5 sm:p-6 h-full flex flex-col justify-between space-y-5 hover:-translate-y-0.5 transition-transform duration-200`}
-              >
+              <article className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-10 items-center" key={product.id}>
+                <Link to={`/products/${product.id}`} className="block overflow-hidden rounded-2xl">
+                  <ProjectVisual id={`product-${product.id}`} imageUrl={product.imageUrl} title={product.name} category={product.category} schematicType={product.schematicType} status={product.status} />
+                </Link>
                 <div className="space-y-4">
-                  <Link to={`/products/${product.id}`} className="block">
-                    <ProjectVisual
-                      id={`product-${product.id}`}
-                      imageUrl={product.imageUrl}
-                      title={product.name}
-                      category={product.category}
-                      schematicType={product.schematicType}
-                      status={product.status}
-                    />
-                  </Link>
-
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="skeuo-inset px-2.5 py-1 text-[10px] uppercase tracking-wider text-fg font-bold">
-                      {product.category}
-                    </span>
-                    <span className="text-[11px] text-muted font-bold shrink-0">
-                      {product.monogram}
-                    </span>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h3 className="text-xl sm:text-2xl font-bold text-fg tracking-tight">
-                      <Link to={`/products/${product.id}`} className="hover:underline underline-offset-4">
-                        {product.name}
-                      </Link>
-                    </h3>
-                    <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  {/* Unwrapped Tech Stack */}
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted font-bold">
-                    {product.technologyStack.map((tech, idx) => (
-                      <React.Fragment key={tech.name}>
-                        {idx > 0 && <span className="opacity-40">·</span>}
-                        <span>{tech.name}</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Exactly one button: View Product */}
-                <div className="pt-4 border-t border-border flex items-center justify-between gap-2.5">
-                  <span className="text-[11px] text-muted font-bold">
-                    {product.myRole}
-                  </span>
-                  <Link
-                    to={`/products/${product.id}`}
-                    className="skeuo-btn shrink-0"
-                  >
-                    <span>View Product</span>
-                    <span>↗</span>
-                  </Link>
+                  <span className="label">{product.category} · {product.status}</span>
+                  <h3 className="text-3xl sm:text-4xl font-bold tracking-tight"><Link to={`/products/${product.id}`}>{product.name}</Link></h3>
+                  <p className="text-sm sm:text-base text-muted leading-relaxed">{product.description}</p>
+                  <p className="text-xs text-muted">{product.technologyStack.map((tech) => tech.name).join(' · ')}</p>
+                  <Link to={`/products/${product.id}`} className="skeuo-btn inline-flex">Discover the product <span>↗</span></Link>
                 </div>
               </article>
             );
-          })}
+          })()}
+          {displayedProducts.length > 1 && (
+            <div className="border-t border-border">
+              {displayedProducts.slice(1).map((product, index) => (
+                <Link key={product.id} to={`/products/${product.id}`} className="group grid grid-cols-[2.5rem_1fr_auto] sm:grid-cols-[3rem_1fr_minmax(8rem,0.5fr)_auto] gap-3 sm:gap-6 items-center py-4 border-b border-border">
+                  <span className="font-mono text-xs text-muted">{String(index + 2).padStart(2, '0')}</span>
+                  <span><span className="block text-base sm:text-lg font-bold group-hover:translate-x-1 transition-transform">{product.name}</span><span className="block text-xs text-muted mt-1">{product.description}</span></span>
+                  <span className="hidden sm:block text-xs text-muted">{product.category} · {product.status}</span>
+                  <span className="text-sm text-muted">↗</span>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

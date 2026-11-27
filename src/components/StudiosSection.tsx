@@ -31,102 +31,54 @@ const StudiosSection: React.FC<StudiosSectionProps> = ({ showHeaderLink = true }
           )}
         </div>
 
-        {/* Studio-Oriented Architectural 3-Column Roster */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {/* Studio roster: generous rows with a single shared rhythm */}
+        <div className="border-t border-border">
           {STUDIOS_AGENCIES.map((studio) => (
             <article
               key={studio.id}
-              className="skeuo-card p-5 sm:p-7 h-full flex flex-col justify-between space-y-6 hover:-translate-y-0.5 transition-transform duration-200"
+              className="grid grid-cols-1 md:grid-cols-[minmax(180px,0.8fr)_minmax(0,1.5fr)_auto] gap-5 md:gap-8 py-7 sm:py-9 border-b border-border items-center"
             >
-              <div className="space-y-5">
-                {/* Studio Masthead Header */}
-                <div className="flex items-center justify-between gap-3 pb-3 border-b border-border">
-                  <div className="flex items-center gap-2.5">
-                    <span className="skeuo-inset w-8 h-8 flex items-center justify-center text-xs font-bold text-fg">
-                      {studio.monogram}
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs text-muted">{studio.number}</span>
+                  <span className="text-[10px] uppercase tracking-widest text-muted font-bold">{studio.category}</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg">{studio.name}</h3>
+                <p className="text-xs text-muted">{studio.role}</p>
+                <div className="hidden md:block max-w-[220px]">
+                  <ProjectVisual
+                    id={`studio-${studio.id}`}
+                    imageUrl={studio.imageUrl}
+                    title={studio.name}
+                    category={studio.category}
+                    schematicType={studio.schematicType}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <p className="text-sm sm:text-base text-muted leading-relaxed">{studio.description}</p>
+                <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-fg">
+                  {studio.focusAreas.map((area, index) => (
+                    <span key={area} className="inline-flex items-center gap-3">
+                      {index > 0 && <span className="text-muted">/</span>}{area}
                     </span>
-                    <div>
-                      <span className="text-[10px] uppercase tracking-widest text-muted font-bold block">
-                        STUDIO {studio.number}
-                      </span>
-                      <span className="text-xs font-bold text-fg block">
-                        {studio.category}
-                      </span>
-                    </div>
-                  </div>
-                  <span className="text-[10px] uppercase tracking-wider text-muted font-bold">
-                    {studio.role.split('&')[0].trim()}
-                  </span>
-                </div>
-
-                {/* Studio Visual Identity & Logo Slot */}
-                <ProjectVisual
-                  id={`studio-${studio.id}`}
-                  imageUrl={studio.imageUrl}
-                  title={studio.name}
-                  category={studio.category}
-                  schematicType={studio.schematicType}
-                />
-
-                {/* Studio Name & Editorial Description */}
-                <div className="space-y-2">
-                  <h3 className="text-2xl font-bold tracking-tight text-fg">
-                    {studio.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                    {studio.description}
-                  </p>
-                </div>
-
-                {/* Focus Areas */}
-                <div className="skeuo-inset p-3.5 space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-wider text-muted font-bold block">
-                    Focus Areas
-                  </span>
-                  {studio.focusAreas.map((area) => (
-                    <div key={area} className="text-xs font-bold text-fg flex items-center gap-2">
-                      <span className="text-muted">▪</span>
-                      <span>{area}</span>
-                    </div>
                   ))}
                 </div>
-
-                {/* Unwrapped Capabilities */}
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted font-bold">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
                   {studio.capabilities.map((cap, idx) => (
-                    <React.Fragment key={cap}>
-                      {idx > 0 && <span className="opacity-40">·</span>}
-                      <span>{cap}</span>
-                    </React.Fragment>
+                    <React.Fragment key={cap}>{idx > 0 && <span>·</span>}<span>{cap}</span></React.Fragment>
                   ))}
                 </div>
               </div>
 
-              {/* Agency Action Footer with two buttons: Book a Call & View Website */}
-              <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2.5">
-                <span className="text-[11px] text-muted font-bold truncate">
-                  {studio.role}
-                </span>
-                <div className="flex items-center gap-2 shrink-0">
-                  <a
-                    href={BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="skeuo-btn"
-                  >
-                    <span>Book a Call</span>
-                    <span>↗</span>
-                  </a>
-                  <a
-                    href={studio.websiteUrl || BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="skeuo-btn-secondary"
-                  >
-                    <span>View Website</span>
-                    <span>↗</span>
-                  </a>
-                </div>
+              <div className="flex md:flex-col items-center md:items-end gap-2">
+                <a href={studio.websiteUrl || BOOKING_URL} target="_blank" rel="noopener noreferrer" className="skeuo-btn-secondary">
+                  <span>Explore</span><span>↗</span>
+                </a>
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-xs text-muted hover:text-fg px-3 py-2">
+                  Work together
+                </a>
               </div>
             </article>
           ))}
