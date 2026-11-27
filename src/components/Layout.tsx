@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Navigation from './Navigation';
 import SocialLinks from './SocialLinks';
 import { PROFILE_CONFIG } from '../constants';
+import LogoCanvas from './LogoCanvas';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -26,11 +27,7 @@ const Layout: React.FC<LayoutProps> = ({ children, toggleTheme, currentTheme }) 
             <div className="md:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-white border border-black/10 shadow-sm flex items-center justify-center p-1 shrink-0">
-                  <img
-                    src="/logo.png"
-                    alt="Amani Samuel Logo"
-                    className="w-full h-full object-contain"
-                  />
+                  <LogoCanvas className="w-full h-full" />
                 </div>
                 <div>
                   <span className="text-sm font-bold text-fg block">

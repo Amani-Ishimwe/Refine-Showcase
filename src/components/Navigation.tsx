@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PROFILE_CONFIG } from '../constants';
 import SocialLinks from './SocialLinks';
+import LogoCanvas from './LogoCanvas';
 
 interface NavigationProps {
   toggleTheme: () => void;
@@ -104,11 +105,7 @@ const Navigation: React.FC<NavigationProps> = ({ toggleTheme, currentTheme }) =>
               aria-label="Ishimwe Amani Samuel — Home"
             >
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-fg text-bg flex items-center justify-center p-1 shrink-0 overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-200">
-                <img
-                  src="/logo.png"
-                  alt="Amani Samuel Logo"
-                  className="w-full h-full object-contain invert dark:invert-0"
-                />
+                <LogoCanvas label="Amani Samuel logo" className="w-full h-full invert dark:invert-0" />
               </div>
               <span className="text-[10px] min-[360px]:text-xs sm:text-base font-bold tracking-tight text-fg font-sans whitespace-nowrap">
                 AMANI SAMUEL

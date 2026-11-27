@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PROFILE_CONFIG, CREDIBILITY_HIGHLIGHTS } from '../constants';
+import LogoCanvas from './LogoCanvas';
 
 const Hero: React.FC = () => {
   return (
@@ -62,7 +63,7 @@ const Hero: React.FC = () => {
               <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg bg-white border border-black/10 p-0.5 flex items-center justify-center">
-                    <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
+                    <LogoCanvas className="w-full h-full" />
                   </div>
                   <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-fg truncate">
                     {PROFILE_CONFIG.personalIdentity}
