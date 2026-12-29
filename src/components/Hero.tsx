@@ -1,10 +1,11 @@
 ﻿import React from 'react';
 import { SocialIcon } from './SocialLinks';
-import { profile, socials, studios } from '../content';
+import { useContent } from '../content';
 
 const panels = ['Profile', 'Studios'] as const;
 
 export default function Hero() {
+  const { profile, socials, studios } = useContent();
   const [open, setOpen] = React.useState<typeof panels[number] | null>(null);
 
   return (
@@ -29,16 +30,16 @@ export default function Hero() {
                   <div className="flex flex-col sm:flex-row gap-5 pb-6">
                     <img src={profile.portraitUrl} alt={profile.fullName} className="size-32 shrink-0 rounded-full object-cover brightness-[0.45]" />
                     <div className="space-y-2">
-                      <h2 className="font-bold">Ishimwe Amani Samuel</h2>
-                      <p className="text-sm text-muted">{profile.location.city}, {profile.location.country} · {profile.location.timezone}</p>
-                      <p>I design interfaces and build web apps for startups, from early prototypes to production software.</p>
-                      <p className="text-sm text-muted">Founder &amp; Product Engineer at Lintel and Rapix</p>
+                      <h2 className="font-bold">{profile.fullName}</h2>
+                      <p className="text-sm text-muted">{profile.city}, {profile.country} · {profile.timezone}</p>
+                      <p>{profile.bio}</p>
+                      <p className="text-sm text-muted">{profile.facts}</p>
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-5 pb-6">
                     {studios.map(studio => (
-                      <a key={studio.name} href={studio.websiteUrl || `mailto:${profile.email}?subject=${studio.name}`} className="block group">
+                      <a key={studio.name} href={studio.websiteUrl || `mailto:${profile.email}?subject=${encodeURIComponent(studio.name)}`} className="block group">
                         <span className="font-bold group-hover:underline">{studio.name} <span className="text-sm">{studio.websiteUrl ? "Visit" : "Email"} &rarr;</span></span>
                         <span className="block sm:inline sm:ml-3 text-sm text-muted">{studio.category}</span>
                         <p className="mt-1 text-sm">{studio.tagline}</p>

@@ -75,3 +75,16 @@
 @utility editorial-container {
   @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-10;
 }
+
+.cms button {
+  @apply cursor-pointer rounded-lg border border-border px-3 py-2 text-sm hover:border-muted disabled:opacity-50 disabled:cursor-default;
+}
+.cms button.primary, .cms button[aria-pressed=true] {
+  @apply bg-fg text-bg;
+}
+.cms label { @apply block text-sm; }
+.cms input:not([type=checkbox]), .cms textarea {
+  @apply block w-full mt-1 bg-bg border border-border rounded-lg p-3 text-base;
+}
+.cms input[type=file] { @apply cursor-pointer text-sm; }
+.cms input::file-selector-button { @apply cursor-pointer font-bold mr-3; }

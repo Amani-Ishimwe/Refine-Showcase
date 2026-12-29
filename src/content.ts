@@ -1,117 +1,107 @@
-export const profile = {
-  shortName: "Amani Samuel",
-  fullName: "ISHIMWE AMANI SAMUEL",
-  brandTitle: "Product Designer & Software Engineer",
-  location: {
-    city: "Kigali",
-    country: "Rwanda",
-    timezone: "CAT (UTC+2)"
-  },
-  portraitUrl: "/about_profile_photo_placeholder.png",
-  email: "amani.samuel10@gmail.com"
-} as const;
+﻿/// <reference types="vite/client" />
+import { createContext, useContext } from 'react';
+import { z } from 'zod';
+import defaults from './defaults.json';
 
-export const studios = [
-  {
-    name: "Lintel",
-    category: "Product Development Studio",
-    tagline: "We build MVPs for clients and launch our own products, including SaaS applications.",
-    role: "Founder & Product Engineer",
-    websiteUrl: null
-  },
-  {
-    name: "Rapix",
-    category: "Independent AI Product Studio",
-    tagline: "We build focused AI apps that make everyday tasks simpler.",
-    role: "Founder & Product Engineer",
-    websiteUrl: "https://rapix-web.pages.dev/"
+const text = z.string().trim().min(1).max(5000);
+const link = z.url({ protocol: /^https$/ }).refine(value => value.startsWith("https://"), "Use an HTTPS URL");
+const image = z.union([link, z.string().regex(/^\/(?!\/)[\w./%-]+$/), z.string().regex(/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/)]);
+const common = { title: text, body: text };
+const entry = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('Screens'), ...common, image, alt: text }),
+  z.object({ type: z.literal('Notes'), ...common, preview: text }),
+  z.object({ type: z.literal('Products'), ...common, image, alt: text, concept: z.boolean(), url: link.or(z.literal('')), cta: z.string() }),
+]);
+export const schema = z.object({
+  profile: z.object({ shortName: text, fullName: text, brandTitle: text, city: text, country: text, timezone: text,
+    portraitUrl: image, email: z.email(), bio: text, facts: text }),
+  studios: z.array(z.object({ name: text, role: text, category: text, tagline: text, websiteUrl: link.or(z.literal('')) })),
+  socials: z.array(z.object({ name: text, url: link })),
+  feed: z.array(entry),
+  seo: z.object({ homeTitle: text, homeDescription: text, workTitle: text, workDescription: text, image }),
+}).superRefine((value, ctx) => {
+  for (const key of ['studios', 'socials', 'feed'] as const) {
+    const seen = new Set<string>();
+    value[key].forEach((item, i) => {
+      const name = ('name' in item ? item.name : item.title).toLowerCase();
+      if (seen.has(name)) ctx.addIssue({ code: 'custom', path: [key, i], message: 'Duplicate name or title' });
+      seen.add(name);
+    });
   }
-] as const;
+});
 
-export const socials = [
-  {
-    name: "X",
-    url: "https://x.com/AmaniIshimwe"
-  },
-  {
-    name: "GitHub",
-    url: "https://github.com/Amani-Ishimwe"
-  },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/amani-ishimwe-409825331/"
-  },
-  {
-    name: "Peerlist",
-    url: "https://peerlist.io/amaniishimwe36"
-  }
-] as const;
+export type Content = z.infer<typeof schema>;
+export type Entry = z.infer<typeof entry>;
+export const initial = schema.parse(defaults);
+export const ContentContext = createContext(initial);
+export const useContent = () => useContext(ContentContext);
+const url = import.meta.env.VITE_SUPABASE_URL;
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+export const local = !url && !key && import.meta.env.DEV && ['localhost','127.0.0.1'].includes(location.hostname);
+export const configured = Boolean(url && key);
+export const client = configured
+  ? import('@supabase/supabase-js').then(({ createClient }) => createClient(url, key))
+  : null;
 
-export const feed = [
-  {
-    type: "Screens",
-    title: "Menya Bot AI System",
-    image: "/MENYA.png",
-    alt: "Systematic Chat Primitives for Fast Engineering Handoff",
-    body: "A comprehensive design token architecture defining semantic color layers, typography scales, and modular React Native primitives for multi-agent conversational AI."
-  },
-  {
-    type: "Notes",
-    title: "Write down the decision",
-    preview: "A short explanation can save the next engineer a long search.",
-    body: "When documenting a feature, I start with the constraint that shaped it. A pull request shows what changed. A sentence about why the team chose that approach helps someone decide when to revisit it."
-  },
-  {
-    type: "Products",
-    title: "Backlos AI",
-    image: "/backlos-ai.svg",
-    concept: true,
-    url: null,
-    body: "Give applicants clear, personalized feedback after a hiring round, grant review, or hackathon."
-  },
-  {
-    type: "Screens",
-    title: "Africa CyberSecurity Consortium",
-    image: "/ACC.png",
-    alt: "Pan-African Institutional Brand & Visual Language",
-    body: "A comprehensive brand identity and typography system built to convey institutional trust, cyber resilience, and cross-border leadership across Africa."
-  },
-  {
-    type: "Notes",
-    title: "Handoff starts with states",
-    preview: "An empty inbox and a failed request can look exactly alike.",
-    body: "I put loading, empty and error states beside the main screen during design review. Seeing them together makes it easier to agree on what the interface should say and when to offer a retry."
-  },
-  {
-    type: "Products",
-    title: "Leads",
-    image: "/leads.svg",
-    concept: true,
-    url: null,
-    body: "Track inquiries, manage your sales pipeline, and see who needs a follow-up."
-  },
-  {
-    type: "Products",
-    title: "Sage",
-    image: "/sage.svg",
-    concept: true,
-    url: null,
-    body: "Propose topics, vote on ideas, and find past discussions in a searchable archive."
-  },
-  {
-    type: "Products",
-    title: "Sift",
-    image: "/sift.svg",
-    concept: true,
-    url: null,
-    body: "Keep your inbox focused with an AI assistant that sorts and archives low-priority email."
-  },
-  {
-    type: "Products",
-    title: "Kiln",
-    image: "/kiln.svg",
-    concept: true,
-    url: null,
-    body: "Edit content visually on an existing website, whatever technology it runs on."
+export type Snapshot = { content: Content; revision: number };
+const storageKey = 'portfolio:local';
+
+export async function readSite(): Promise<Snapshot> {
+  let row;
+  if (local) row = JSON.parse(localStorage.getItem(storageKey) || 'null');
+  if (client) {
+    const { data, error } = await (await client).from('portfolio').select('content,revision').eq('id', 1).single();
+    if (error) throw new Error(error.message);
+    row = data;
   }
-] as const;
+  return { content: row?.content ? schema.parse(row.content) : initial, revision: row?.revision ?? 0 };
+}
+
+let localToken = '';
+export async function localAuth(action: 'login' | 'logout' | 'check', password?: string) {
+  const token = localToken;
+  if (action === 'logout') localToken = '';
+  const response = await fetch('/admin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, password, token }),
+  });
+  if (response.status === 429) throw new Error('Too many attempts. Try again in one minute.');
+  if (response.status === 403) throw new Error('Configure ADMIN_PASSWORD in .env.local and restart Vite.');
+  if (!response.ok) throw new Error(action === 'login' ? 'Incorrect password.' : 'Session expired. Export your draft and sign in again.');
+  if (action === 'login') localToken = await response.text();
+}
+
+export async function publish(content: Content, revision: number) {
+  const next = { content, revision: revision + 1 };
+  const conflict = 'Content changed elsewhere. Export your edits before reloading.';
+  if (local) {
+    await localAuth('check');
+    if ((await readSite()).revision !== revision) throw new Error(conflict);
+    localStorage.setItem(storageKey, JSON.stringify(next));
+  } else {
+    if (!client) throw new Error('Connect Supabase first.');
+    const { data, error } = await (await client).from('portfolio').update(next)
+      .eq('id', 1).eq('revision', revision).select('revision').maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!data) throw new Error(conflict);
+  }
+  return next;
+}
+
+export async function upload(file: File) {
+  if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024)
+    throw new Error('Choose a PNG, JPEG or WebP up to 5 MB.');
+  if (local) return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+  if (!client) throw new Error('Connect Supabase first.');
+  const bucket = (await client).storage.from('portfolio-images');
+  const path = crypto.randomUUID() + '.' + file.type.split('/')[1];
+  const { error } = await bucket.upload(path, file);
+  if (error) throw new Error(error.message);
+  return bucket.getPublicUrl(path).data.publicUrl;
+}

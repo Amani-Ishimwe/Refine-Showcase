@@ -1,0 +1,133 @@
+{
+  "profile": {
+    "shortName": "Amani Samuel",
+    "fullName": "Ishimwe Amani Samuel",
+    "brandTitle": "Product Designer & Software Engineer",
+    "portraitUrl": "/about_profile_photo_placeholder.png",
+    "email": "amani.samuel10@gmail.com",
+    "city": "Kigali",
+    "country": "Rwanda",
+    "timezone": "CAT (UTC+2)",
+    "bio": "I design interfaces and build web apps for startups, from early prototypes to production software.",
+    "facts": "Founder & Product Engineer at Lintel and Rapix"
+  },
+  "studios": [
+    {
+      "name": "Lintel",
+      "category": "Product Development Studio",
+      "tagline": "We build MVPs for clients and launch our own products, including SaaS applications.",
+      "role": "Founder & Product Engineer",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Rapix",
+      "category": "Independent AI Product Studio",
+      "tagline": "We build focused AI apps that make everyday tasks simpler.",
+      "role": "Founder & Product Engineer",
+      "websiteUrl": "https://rapix-web.pages.dev/"
+    }
+  ],
+  "socials": [
+    {
+      "name": "X",
+      "url": "https://x.com/AmaniIshimwe"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/Amani-Ishimwe"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/amani-ishimwe-409825331/"
+    },
+    {
+      "name": "Peerlist",
+      "url": "https://peerlist.io/amaniishimwe36"
+    }
+  ],
+  "feed": [
+    {
+      "type": "Screens",
+      "title": "Menya Bot AI System",
+      "image": "/MENYA.png",
+      "alt": "Systematic Chat Primitives for Fast Engineering Handoff",
+      "body": "A comprehensive design token architecture defining semantic color layers, typography scales, and modular React Native primitives for multi-agent conversational AI."
+    },
+    {
+      "type": "Notes",
+      "title": "Write down the decision",
+      "preview": "A short explanation can save the next engineer a long search.",
+      "body": "When documenting a feature, I start with the constraint that shaped it. A pull request shows what changed. A sentence about why the team chose that approach helps someone decide when to revisit it."
+    },
+    {
+      "type": "Products",
+      "title": "Backlos AI",
+      "image": "/backlos-ai.svg",
+      "concept": true,
+      "url": "",
+      "body": "Give applicants clear, personalized feedback after a hiring round, grant review, or hackathon.",
+      "cta": "",
+      "alt": "Backlos AI interface"
+    },
+    {
+      "type": "Screens",
+      "title": "Africa CyberSecurity Consortium",
+      "image": "/ACC.png",
+      "alt": "Pan-African Institutional Brand & Visual Language",
+      "body": "A comprehensive brand identity and typography system built to convey institutional trust, cyber resilience, and cross-border leadership across Africa."
+    },
+    {
+      "type": "Notes",
+      "title": "Handoff starts with states",
+      "preview": "An empty inbox and a failed request can look exactly alike.",
+      "body": "I put loading, empty and error states beside the main screen during design review. Seeing them together makes it easier to agree on what the interface should say and when to offer a retry."
+    },
+    {
+      "type": "Products",
+      "title": "Leads",
+      "image": "/leads.svg",
+      "concept": true,
+      "url": "",
+      "body": "Track inquiries, manage your sales pipeline, and see who needs a follow-up.",
+      "cta": "",
+      "alt": "Leads interface"
+    },
+    {
+      "type": "Products",
+      "title": "Sage",
+      "image": "/sage.svg",
+      "concept": true,
+      "url": "",
+      "body": "Propose topics, vote on ideas, and find past discussions in a searchable archive.",
+      "cta": "",
+      "alt": "Sage interface"
+    },
+    {
+      "type": "Products",
+      "title": "Sift",
+      "image": "/sift.svg",
+      "concept": true,
+      "url": "",
+      "body": "Keep your inbox focused with an AI assistant that sorts and archives low-priority email.",
+      "cta": "",
+      "alt": "Sift interface"
+    },
+    {
+      "type": "Products",
+      "title": "Kiln",
+      "image": "/kiln.svg",
+      "concept": true,
+      "url": "",
+      "body": "Edit content visually on an existing website, whatever technology it runs on.",
+      "cta": "",
+      "alt": "Kiln interface"
+    }
+  ],
+  "seo": {
+    "homeTitle": "Amani Ishimwe | Product Designer & Software Engineer",
+    "homeDescription": "Ishimwe Amani Samuel, a product designer and software engineer based in Kigali, Rwanda.",
+    "workTitle": "Work | Amani Ishimwe",
+    "workDescription": "Design screens, short notes and products by Ishimwe Amani Samuel.",
+    "image": "/ACC.png"
+  }
+}

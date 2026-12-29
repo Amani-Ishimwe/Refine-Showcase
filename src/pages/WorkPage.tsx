@@ -1,23 +1,23 @@
 ﻿import { Fragment, useState } from 'react';
 import SEOHead from '../components/SEOHead';
-import { feed, profile } from '../content';
+import { useContent, type Entry } from '../content';
 
 const filters = ['All', 'Screens', 'Notes', 'Products'] as const;
-type Entry = typeof feed[number];
 
 function Preview({ entry }: { entry: Entry }) {
+  const { profile } = useContent();
   if (entry.type === 'Products') {
-    const href = entry.url ?? `mailto:${profile.email}?subject=${encodeURIComponent('Question about ' + entry.title)}`;
+    const href = entry.url || `mailto:${profile.email}?subject=${encodeURIComponent('Question about ' + entry.title)}`;
     return (
       <article aria-label={entry.title} className="pb-8 md:pb-0">
         <figure>
-          <img src={entry.image} alt={`${entry.title} interface`} className="w-full" />
+          <img src={entry.image} alt={entry.alt} className="w-full" />
           {entry.concept && <figcaption className="mt-2 text-xs text-muted">Concept preview</figcaption>}
         </figure>
         <h2 className="mt-5 text-2xl tracking-tight">{entry.title}</h2>
         <p className="mt-2 max-w-[50ch] text-muted leading-relaxed">{entry.body}</p>
         <a href={href} className="mt-5 inline-flex items-center gap-3 rounded-full bg-fg px-5 py-3 text-sm font-bold text-bg hover:opacity-80">
-          {entry.url ? 'Visit' : 'Email me about'} {entry.title}
+          {entry.cta || (entry.url ? 'Visit ' : 'Email me about ') + entry.title}
           <span aria-hidden="true">&nearr;</span>
         </a>
       </article>
@@ -41,20 +41,21 @@ function Preview({ entry }: { entry: Entry }) {
           </p>
         </div>
       )}
-      <p className="mt-5 max-w-[55ch] text-muted leading-relaxed sm:text-lg">{entry.body}</p>
+      <p className="mt-5 whitespace-pre-line max-w-[55ch] text-muted leading-relaxed sm:text-lg">{entry.body}</p>
     </article>
   );
 }
 
 export default function WorkPage() {
+  const { feed } = useContent();
   const [filter, setFilter] = useState<typeof filters[number]>('All');
-  const [selection, setSelection] = useState<Entry>(feed[0]);
+  const [selection, setSelection] = useState<Entry | undefined>(feed[0]);
   const entries = feed.filter(entry => filter === 'All' || entry.type === filter);
-  const active = entries.includes(selection) ? selection : entries[0];
+  const active = entries.find(item => item.title === selection?.title) ?? entries[0];
 
   return (
     <div className="editorial-container py-10 sm:py-16">
-      <SEOHead title="Work" description="Design screens, short notes and products by Ishimwe Amani Samuel." />
+      <SEOHead />
       <header className="flex flex-wrap items-baseline gap-x-12 gap-y-4 mb-7 sm:mb-12">
         <h1 className="text-5xl sm:text-6xl font-bold tracking-tight">Work</h1>
         <div role="group" aria-label="Filter work" className="flex gap-5 sm:gap-7">
@@ -67,6 +68,7 @@ export default function WorkPage() {
           ))}
         </div>
       </header>
+      {!entries.length && <p className="text-muted">Nothing published here yet.</p>}
       <div className="md:grid md:grid-cols-[minmax(17rem,2fr)_3fr] md:gap-x-10 lg:gap-x-20 md:items-start"
         style={{ gridTemplateRows: `repeat(${entries.length}, max-content) 1fr` }}>
         {entries.map(entry => (

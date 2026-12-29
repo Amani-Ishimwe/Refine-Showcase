@@ -1,25 +1,17 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-interface SEOHeadProps {
-  title?: string;
-  description?: string;
-  image?: string;
-}
+import { useContent } from '../content';
 
-const DEFAULT_TITLE = 'Amani Ishimwe | Product Designer & Software Engineer';
-const DEFAULT_DESCRIPTION =
-  'I am Amani Ishimwe, a product designer and software engineer based in Kigali, Rwanda. I design digital experiences, build software products, and help turn ideas into functional digital systems.';
-
-const SEOHead: React.FC<SEOHeadProps> = ({
-  title,
-  description = DEFAULT_DESCRIPTION,
-  image = 'https://www.amanisamuel.online/ACC.png',
-}) => {
+const SEOHead: React.FC = () => {
+  const { seo } = useContent();
   const location = useLocation();
+  const work = location.pathname === '/work';
+  const fullTitle = work ? seo.workTitle : seo.homeTitle;
+  const description = work ? seo.workDescription : seo.homeDescription;
+  const image = new URL(seo.image, window.location.origin).href;
 
   useEffect(() => {
-    const fullTitle = title ? `${title} | Amani Ishimwe` : DEFAULT_TITLE;
     document.title = fullTitle;
 
     const setMeta = (selector: string, attr: string, value: string) => {
@@ -38,7 +30,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     setMeta('meta[name="twitter:description"]', 'content', description);
     setMeta('meta[name="twitter:image"]', 'content', image);
     setMeta('link[rel="canonical"]', 'href', `https://www.amanisamuel.online${location.pathname}`);
-  }, [title, description, image, location.pathname]);
+  }, [fullTitle, description, image, location.pathname]);
 
   return null;
 };

@@ -12,5 +12,5 @@ export const SocialIcon: React.FC<{ name: string }> = ({ name }) => {
       </svg>
     );
   }
-  return null;
+  return <span className="text-xs font-bold">{name.slice(0, 2)}</span>;
 };
