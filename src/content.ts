@@ -64,8 +64,10 @@ export const feed = [
   {
     type: "Products",
     title: "Backlos AI",
-    preview: "Structured applicant feedback engine for cohorts, hiring, and grants.",
-    body: "A feedback engine that helps hackathon organizers, hiring teams, grant programs, and other application-based organizations provide structured, meaningful feedback to applicants."
+    image: "/backlos-ai.svg",
+    concept: true,
+    url: null,
+    body: "Give applicants clear, personalized feedback after a hiring round, grant review, or hackathon."
   },
   {
     type: "Screens",
@@ -83,25 +85,33 @@ export const feed = [
   {
     type: "Products",
     title: "Leads",
-    preview: "Inquiry organization, sales pipeline tracking, and follow-up discipline.",
-    body: "A platform that helps service businesses organize customer inquiries, track sales pipelines, manage follow-ups, and prevent potential opportunities from being forgotten."
+    image: "/leads.svg",
+    concept: true,
+    url: null,
+    body: "Track inquiries, manage your sales pipeline, and see who needs a follow-up."
   },
   {
     type: "Products",
     title: "Sage",
-    preview: "Structured topic proposals, voting, and searchable conversation archives.",
-    body: "A structured discussion platform where people can propose topics, vote, discuss ideas, and easily revisit important conversations instead of losing them in endless chat messages."
+    image: "/sage.svg",
+    concept: true,
+    url: null,
+    body: "Propose topics, vote on ideas, and find past discussions in a searchable archive."
   },
   {
     type: "Products",
     title: "Sift",
-    preview: "Intelligent inbox cleanup and automated low-priority email archiving.",
-    body: "An AI-powered email assistant that helps clean up inboxes by identifying low-priority messages and organizing or archiving what no longer matters."
+    image: "/sift.svg",
+    concept: true,
+    url: null,
+    body: "Keep your inbox focused with an AI assistant that sorts and archives low-priority email."
   },
   {
     type: "Products",
     title: "Kiln",
-    preview: "Stack-agnostic visual content management for any existing website.",
-    body: "A visual content management platform designed to make existing websites easier to manage, regardless of the technology stack used to build them."
+    image: "/kiln.svg",
+    concept: true,
+    url: null,
+    body: "Edit content visually on an existing website, whatever technology it runs on."
   }
 ] as const;

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Arial,sans-serif" fill="#20212b">
+  <rect width="900" height="560" fill="#f3dec3"/>
+  <rect x="69" y="64" width="762" height="446" rx="16" fill="#a5471a" opacity=".12"/>
+  <rect x="69" y="54" width="762" height="446" rx="16" fill="white"/>
+  <path d="M253 54V500M253 123H831" stroke="#ececf0"/>
+  <circle cx="103" cy="89" r="11" fill="#a5471a"/>
+  <text x="124" y="96" font-size="21" font-weight="700">Sage</text>
+  <text x="286" y="95" font-size="16">Community</text>
+  <circle cx="789" cy="88" r="16" fill="#f3dec3"/>
+  <rect x="85" y="145" width="151" height="41" rx="7" fill="#f3dec3"/>
+  <text x="103" y="171" font-size="16" font-weight="700" fill="#a5471a">Discussions</text>
+  <text x="103" y="217" font-size="16" fill="#666874">Activity<tspan x="103" dy="46">Settings</tspan></text>
+  <text x="286" y="183" font-size="27" font-weight="700">Trending discussions</text>
+  <g transform="translate(286 248)" font-size="16">
+    <path d="M0 -37H511" stroke="#ececf0"/>
+    <circle cx="17" cy="0" r="17" fill="#f3dec3"/>
+    <text x="17" y="6" text-anchor="middle" fill="#a5471a">D</text>
+    <text x="48" y="6" font-weight="700">Design critiques</text>
+    <text x="222" y="6" fill="#686974">12 replies</text>
+    <text x="508" y="6" text-anchor="end" fill="#a5471a">38 votes</text>
+  </g>
+  <g transform="translate(286 326)" font-size="16">
+    <path d="M0 -37H511" stroke="#ececf0"/>
+    <circle cx="17" cy="0" r="17" fill="#f3dec3"/>
+    <text x="17" y="6" text-anchor="middle" fill="#a5471a">M</text>
+    <text x="48" y="6" font-weight="700">Mentor sessions</text>
+    <text x="222" y="6" fill="#686974">8 replies</text>
+    <text x="508" y="6" text-anchor="end" fill="#a5471a">21 votes</text>
+  </g>
+  <g transform="translate(286 404)" font-size="16">
+    <path d="M0 -37H511" stroke="#ececf0"/>
+    <circle cx="17" cy="0" r="17" fill="#f3dec3"/>
+    <text x="17" y="6" text-anchor="middle" fill="#a5471a">O</text>
+    <text x="48" y="6" font-weight="700">Open office hours</text>
+    <text x="222" y="6" fill="#686974">5 replies</text>
+    <text x="508" y="6" text-anchor="end" fill="#a5471a">16 votes</text>
+  </g>
+</svg>

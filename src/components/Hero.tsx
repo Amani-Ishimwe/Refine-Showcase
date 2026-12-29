@@ -27,7 +27,7 @@ export default function Hero() {
               <div id={name} hidden={open !== name}>
                 {name === 'Profile' ? (
                   <div className="flex flex-col sm:flex-row gap-5 pb-6">
-                    <img src={profile.portraitUrl} alt={profile.fullName} className="w-32 h-40 object-cover rounded-xl" />
+                    <img src={profile.portraitUrl} alt={profile.fullName} className="size-32 shrink-0 rounded-full object-cover brightness-[0.45]" />
                     <div className="space-y-2">
                       <h2 className="font-bold">Ishimwe Amani Samuel</h2>
                       <p className="text-sm text-muted">{profile.location.city}, {profile.location.country} · {profile.location.timezone}</p>

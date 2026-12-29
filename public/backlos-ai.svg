@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Arial,sans-serif" fill="#20212b">
+  <rect width="900" height="560" fill="#dcd9fa"/>
+  <rect x="69" y="64" width="762" height="446" rx="16" fill="#623eca" opacity=".12"/>
+  <rect x="69" y="54" width="762" height="446" rx="16" fill="white"/>
+  <path d="M253 54V500M253 123H831" stroke="#ececf0"/>
+  <circle cx="103" cy="89" r="11" fill="#623eca"/>
+  <text x="124" y="96" font-size="21" font-weight="700">Backlos AI</text>
+  <text x="286" y="95" font-size="16">Feedback review</text>
+  <circle cx="789" cy="88" r="16" fill="#dcd9fa"/>
+  <rect x="85" y="145" width="151" height="41" rx="7" fill="#dcd9fa"/>
+  <text x="103" y="171" font-size="16" font-weight="700" fill="#623eca">Applications</text>
+  <text x="103" y="217" font-size="16" fill="#666874">Activity<tspan x="103" dy="46">Settings</tspan></text>
+  <text x="286" y="183" font-size="27" font-weight="700">Product design fellowship</text>
+  <g transform="translate(286 248)" font-size="16">
+    <path d="M0 -37H511" stroke="#ececf0"/>
+    <circle cx="17" cy="0" r="17" fill="#dcd9fa"/>
+    <text x="17" y="6" text-anchor="middle" fill="#623eca">M</text>
+    <text x="48" y="6" font-weight="700">Maya Chen</text>
+    <text x="222" y="6" fill="#686974">Portfolio review</text>
+    <text x="508" y="6" text-anchor="end" fill="#623eca">Ready</text>
+  </g>
+  <g transform="translate(286 326)" font-size="16">
+    <path d="M0 -37H511" stroke="#ececf0"/>
+    <circle cx="17" cy="0" r="17" fill="#dcd9fa"/>
+    <text x="17" y="6" text-anchor="middle" fill="#623eca">N</text>
+    <text x="48" y="6" font-weight="700">Noah Kim</text>
+    <text x="222" y="6" fill="#686974">Design exercise</text>
+    <text x="508" y="6" text-anchor="end" fill="#623eca">Draft</text>
+  </g>
+  <g transform="translate(286 404)" font-size="16">
+    <path d="M0 -37H511" stroke="#ececf0"/>
+    <circle cx="17" cy="0" r="17" fill="#dcd9fa"/>
+    <text x="17" y="6" text-anchor="middle" fill="#623eca">A</text>
+    <text x="48" y="6" font-weight="700">Alex Reed</text>
+    <text x="222" y="6" fill="#686974">Interview</text>
+    <text x="508" y="6" text-anchor="end" fill="#623eca">Sent</text>
+  </g>
+</svg>

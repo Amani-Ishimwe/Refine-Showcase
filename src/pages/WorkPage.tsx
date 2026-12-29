@@ -1,11 +1,29 @@
 ﻿import { Fragment, useState } from 'react';
 import SEOHead from '../components/SEOHead';
-import { feed } from '../content';
+import { feed, profile } from '../content';
 
 const filters = ['All', 'Screens', 'Notes', 'Products'] as const;
 type Entry = typeof feed[number];
 
 function Preview({ entry }: { entry: Entry }) {
+  if (entry.type === 'Products') {
+    const href = entry.url ?? `mailto:${profile.email}?subject=${encodeURIComponent('Question about ' + entry.title)}`;
+    return (
+      <article aria-label={entry.title} className="pb-8 md:pb-0">
+        <figure>
+          <img src={entry.image} alt={`${entry.title} interface`} className="w-full" />
+          {entry.concept && <figcaption className="mt-2 text-xs text-muted">Concept preview</figcaption>}
+        </figure>
+        <h2 className="mt-5 text-2xl tracking-tight">{entry.title}</h2>
+        <p className="mt-2 max-w-[50ch] text-muted leading-relaxed">{entry.body}</p>
+        <a href={href} className="mt-5 inline-flex items-center gap-3 rounded-full bg-fg px-5 py-3 text-sm font-bold text-bg hover:opacity-80">
+          {entry.url ? 'Visit' : 'Email me about'} {entry.title}
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </article>
+    );
+  }
+
   return (
     <article aria-label={entry.title} className="pb-8 md:pb-0">
       {entry.type === 'Screens' ? (
@@ -18,9 +36,7 @@ function Preview({ entry }: { entry: Entry }) {
           <h2 className="hidden md:block text-xs uppercase tracking-[0.16em] text-muted">
             {entry.title}
           </h2>
-          <p className={`text-balance text-3xl lg:text-5xl leading-[1.12] tracking-tight md:mt-8 ${
-            entry.type === 'Notes' ? 'italic' : 'font-bold'
-          }`}>
+          <p className="text-balance text-3xl lg:text-5xl leading-[1.12] tracking-tight md:mt-8 italic">
             {entry.preview}
           </p>
         </div>
