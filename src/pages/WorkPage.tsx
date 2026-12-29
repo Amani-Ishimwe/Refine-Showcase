@@ -1,34 +1,85 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import SelectedWork from '../components/SelectedWork';
+﻿import { Fragment, useState } from 'react';
 import SEOHead from '../components/SEOHead';
+import { feed } from '../content';
 
-const WorkPage: React.FC = () => {
+const filters = ['All', 'Screens', 'Notes', 'Products'] as const;
+type Entry = typeof feed[number];
+
+function Preview({ entry }: { entry: Entry }) {
   return (
-    <>
-      <SEOHead
-        title="Work I Contributed To — Systems & Platforms"
-        description="Client systems, institutional platforms, and collaborative engineering and product design contributions by Ishimwe Amani Samuel."
-      />
-      <div className="editorial-container pt-6 pb-2">
-        <div className="skeuo-card p-6 sm:p-8 space-y-2">
-          <div className="flex items-center gap-2 text-xs text-muted font-bold">
-            <Link to="/" className="hover:text-fg">Home</Link>
-            <span>/</span>
-            <span className="text-fg">Work</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-fg">
-            Work I Contributed To
-          </h1>
-          <p className="text-xs sm:text-sm text-muted max-w-xl">
-            Client systems, institutional portals, and collaborative software engineering contributions built with high-trust organizations.
+    <article aria-label={entry.title} className="pb-8 md:pb-0">
+      {entry.type === 'Screens' ? (
+        <a href={entry.image} target="_blank" rel="noopener noreferrer"
+          aria-label={`Open ${entry.title} at full size`} className="block cursor-zoom-in">
+          <img src={entry.image} alt={entry.alt} width="1500" height="1125" className="w-full" />
+        </a>
+      ) : (
+        <div className="md:pt-6">
+          <h2 className="hidden md:block text-xs uppercase tracking-[0.16em] text-muted">
+            {entry.title}
+          </h2>
+          <p className={`text-balance text-3xl lg:text-5xl leading-[1.12] tracking-tight md:mt-8 ${
+            entry.type === 'Notes' ? 'italic' : 'font-bold'
+          }`}>
+            {entry.preview}
           </p>
         </div>
-      </div>
-
-      <SelectedWork showHeaderLink={false} />
-    </>
+      )}
+      <p className="mt-5 max-w-[55ch] text-muted leading-relaxed sm:text-lg">{entry.body}</p>
+    </article>
   );
-};
+}
 
-export default WorkPage;
+export default function WorkPage() {
+  const [filter, setFilter] = useState<typeof filters[number]>('All');
+  const [selection, setSelection] = useState<Entry>(feed[0]);
+  const entries = feed.filter(entry => filter === 'All' || entry.type === filter);
+  const active = entries.includes(selection) ? selection : entries[0];
+
+  return (
+    <div className="editorial-container py-10 sm:py-16">
+      <SEOHead title="Work" description="Design screens, short notes and products by Ishimwe Amani Samuel." />
+      <header className="flex flex-wrap items-baseline gap-x-12 gap-y-4 mb-7 sm:mb-12">
+        <h1 className="text-5xl sm:text-6xl font-bold tracking-tight">Work</h1>
+        <div role="group" aria-label="Filter work" className="flex gap-5 sm:gap-7">
+          {filters.map(label => (
+            <button key={label} aria-pressed={filter === label}
+              onClick={() => { setSelection(active); setFilter(label); }}
+              className="cursor-pointer py-3 text-sm font-bold text-muted hover:text-fg aria-pressed:text-fg aria-pressed:underline underline-offset-8">
+              {label}
+            </button>
+          ))}
+        </div>
+      </header>
+      <div className="md:grid md:grid-cols-[minmax(17rem,2fr)_3fr] md:gap-x-10 lg:gap-x-20 md:items-start"
+        style={{ gridTemplateRows: `repeat(${entries.length}, max-content) 1fr` }}>
+        {entries.map(entry => (
+          <Fragment key={entry.title}>
+            <button aria-pressed={entry === active}
+              onClick={event => {
+                const button = event.currentTarget;
+                setSelection(entry);
+                if (window.matchMedia('(width < 48rem)').matches) {
+                  requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest' }));
+                }
+              }}
+              className="group col-start-1 flex w-full items-baseline justify-between gap-4 border-t border-border py-4 text-left cursor-pointer text-muted hover:text-fg aria-pressed:text-fg">
+              <span className="text-lg leading-tight tracking-tight group-aria-pressed:font-bold">
+                {entry.title}
+              </span>
+              <span className="shrink-0 text-xs">
+                {entry.type.slice(0, -1)}
+                <span aria-hidden="true" className="inline-block ml-2 invisible group-aria-pressed:visible rotate-90 md:rotate-0">&rarr;</span>
+              </span>
+            </button>
+            {entry === active && (
+              <div className="md:col-start-2 md:row-span-full md:sticky md:top-6" aria-live="polite">
+                <Preview entry={entry} />
+              </div>
+            )}
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,69 +1,49 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Layout from './components/Layout';
+﻿import React from 'react';
+import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
-import ProjectsPage from './pages/ProjectsPage';
 import WorkPage from './pages/WorkPage';
-import GalleryPage from './pages/GalleryPage';
-import ProjectDetails from './pages/ProjectDetails';
-import ProductsPage from './pages/ProductsPage';
-import ProductDetails from './pages/ProductDetails';
-import VenturesPage from './pages/VenturesPage';
-import ServicesPage from './pages/ServicesPage';
-import ServiceDetailPage from './pages/ServiceDetailPage';
-import PricingPage from './pages/PricingPage';
-import ExperiencePage from './pages/ExperiencePage';
-import InitiativesPage from './pages/InitiativesPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import WritingDetails from './pages/WritingDetails';
-import NotFoundPage from './pages/NotFoundPage';
 
-function App() {
-  const [theme, setTheme] = React.useState<'light' | 'dark'>(() => {
-    return (localStorage.getItem('theme') as 'light' | 'dark') || 'dark';
-  });
+export default function App() {
+  const [dark, setDark] = React.useState(() => localStorage.getItem('theme') !== 'light');
 
   React.useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }, [dark]);
 
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <Layout toggleTheme={toggleTheme} currentTheme={theme}>
+      <div className="editorial-container">
+        <nav aria-label="Main" className="flex items-center gap-6 py-6 text-sm font-bold text-muted">
+          <NavLink to="/" className="aria-[current=page]:text-fg hover:text-fg">Home</NavLink>
+          <NavLink to="/work" className="aria-[current=page]:text-fg hover:text-fg">Work</NavLink>
+          <button
+            className="ml-auto -my-3 -mr-3 grid size-11 place-items-center rounded-full cursor-pointer hover:text-fg"
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={() => setDark(!dark)}
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              {dark ? (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </>
+              ) : (
+                <path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z" />
+              )}
+            </svg>
+          </button>
+        </nav>
+      </div>
+      <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/project" element={<ProjectsPage />} />
           <Route path="/work" element={<WorkPage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/work/:id" element={<ProjectDetails />} />
-          <Route path="/project/:id" element={<ProjectDetails />} />
-          <Route path="/projects/:id" element={<ProjectDetails />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/products/:id" element={<ProductDetails />} />
-          <Route path="/ventures" element={<VenturesPage />} />
-          <Route path="/studios" element={<VenturesPage />} />
-          <Route path="/agencies" element={<VenturesPage />} />
-          <Route path="/businesses" element={<VenturesPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/:id" element={<ServiceDetailPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/experience" element={<ExperiencePage />} />
-          <Route path="/initiatives" element={<InitiativesPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/writing/:id" element={<WritingDetails />} />
-          <Route path="*" element={<NotFoundPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Layout>
+      </main>
     </BrowserRouter>
   );
 }
-
-export default App;

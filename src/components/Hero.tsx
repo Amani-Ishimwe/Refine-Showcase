@@ -1,121 +1,65 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { PROFILE_CONFIG, CREDIBILITY_HIGHLIGHTS } from '../constants';
-import LogoCanvas from './LogoCanvas';
+﻿import React from 'react';
+import { SocialIcon } from './SocialLinks';
+import { profile, socials, studios } from '../content';
 
-const Hero: React.FC = () => {
+const panels = ['Profile', 'Studios'] as const;
+
+export default function Hero() {
+  const [open, setOpen] = React.useState<typeof panels[number] | null>(null);
+
   return (
-    <section className="editorial-container pt-3 pb-12 sm:pt-4 sm:pb-16 space-y-6 sm:space-y-8">
-      {/* Main Tactile Glass/Skeuomorphic Hero Card */}
-      <div className="skeuo-card max-w-5xl mx-auto p-4 sm:p-8 lg:p-12 animate-hero-enter">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-          {/* Left Identity & Action Column */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-5 sm:space-y-6 min-w-0">
-            {/* Status & Location Pills */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="skeuo-inset px-2.5 sm:px-3.5 py-1.5 inline-flex items-center gap-2 max-w-full">
-                <span className="w-2 h-2 rounded-full bg-fg animate-pulse" />
-                <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-wider text-fg font-bold whitespace-nowrap">
-                  {PROFILE_CONFIG.availability.statusText}
-                </span>
-              </div>
-              <div className="skeuo-inset px-2.5 sm:px-3.5 py-1.5 inline-flex items-center gap-1.5 text-[9px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-wider text-muted font-bold whitespace-nowrap">
-                <span>{PROFILE_CONFIG.location.city}, {PROFILE_CONFIG.location.country}</span>
-              </div>
-            </div>
-
-            {/* Eyebrow & Headlines */}
-            <div className="space-y-3">
-              <span className="eyebrow block">
-                {PROFILE_CONFIG.hero.eyebrow}
-              </span>
-
-              <h1 className="text-[clamp(1.9rem,8vw,2.5rem)] sm:text-5xl lg:text-[52px] font-bold tracking-tight text-fg leading-[1.08]">
-                {PROFILE_CONFIG.hero.mainHeadline}
-              </h1>
-
-              <p className="text-sm sm:text-lg text-muted max-w-xl leading-relaxed">
-                {PROFILE_CONFIG.hero.supportingHeadline}
-              </p>
-            </div>
-
-            {/* Only Two Buttons on Hero Section (Standardized Navigation Height) */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <Link to="/work" className="skeuo-btn">
-                <span>{PROFILE_CONFIG.hero.primaryCta}</span>
-                <span>→</span>
-              </Link>
-              <a
-                href={PROFILE_CONFIG.contact.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="skeuo-btn-secondary"
+    <section className="editorial-container py-14 sm:py-24">
+      <div className="max-w-2xl mx-auto">
+        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight">{profile.shortName}</h1>
+        <p className="mt-3 text-muted sm:text-xl">{profile.brandTitle}</p>
+        <div className="mt-9 border-t border-border">
+          {panels.map(name => (
+            <div key={name} className="border-b border-border">
+              <button
+                aria-expanded={open === name}
+                aria-controls={name}
+                onClick={() => setOpen(open === name ? null : name)}
+                className="flex w-full cursor-pointer items-center justify-between py-5 text-lg font-bold hover:text-muted"
               >
-                <span>{PROFILE_CONFIG.hero.secondaryCta}</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Portrait Bezel */}
-          <div className="lg:col-span-5 xl:col-span-4 min-w-0">
-            <div className="skeuo-inset p-2.5 sm:p-3.5 space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-white border border-black/10 p-0.5 flex items-center justify-center">
-                    <LogoCanvas className="w-full h-full" />
+                {name}
+                <span aria-hidden="true" className="text-muted text-xl">{open === name ? '−' : '+'}</span>
+              </button>
+              <div id={name} hidden={open !== name}>
+                {name === 'Profile' ? (
+                  <div className="flex flex-col sm:flex-row gap-5 pb-6">
+                    <img src={profile.portraitUrl} alt={profile.fullName} className="w-32 h-40 object-cover rounded-xl" />
+                    <div className="space-y-2">
+                      <h2 className="font-bold">Ishimwe Amani Samuel</h2>
+                      <p className="text-sm text-muted">{profile.location.city}, {profile.location.country} · {profile.location.timezone}</p>
+                      <p>I design interfaces and build web apps for startups, from early prototypes to production software.</p>
+                      <p className="text-sm text-muted">Founder &amp; Product Engineer at Lintel and Rapix</p>
+                    </div>
                   </div>
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-fg truncate">
-                    {PROFILE_CONFIG.personalIdentity}
-                  </span>
-                </div>
-                <span className="text-[10px] uppercase tracking-widest text-muted font-bold">
-                  RW · CAT
-                </span>
-              </div>
-
-              {/* Portrait Frame */}
-              <div className="relative aspect-4/4 sm:aspect-4/5 rounded-xl overflow-hidden border border-border bg-surface">
-                <img
-                  src={PROFILE_CONFIG.portraitUrl}
-                  alt={PROFILE_CONFIG.fullName}
-                  className="w-full h-full object-cover mix-blend-luminosity hover:mix-blend-normal transition-all duration-700"
-                />
-              </div>
-
-              <div className="px-1 flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-fg truncate">
-                  {PROFILE_CONFIG.fullName}
-                </span>
-                <span className="text-[11px] text-muted shrink-0">
-                  Design · Code
-                </span>
+                ) : (
+                  <div className="space-y-5 pb-6">
+                    {studios.map(studio => (
+                      <a key={studio.name} href={studio.websiteUrl || `mailto:${profile.email}?subject=${studio.name}`} className="block group">
+                        <span className="font-bold group-hover:underline">{studio.name} <span className="text-sm">{studio.websiteUrl ? "Visit" : "Email"} &rarr;</span></span>
+                        <span className="block sm:inline sm:ml-3 text-sm text-muted">{studio.category}</span>
+                        <p className="mt-1 text-sm">{studio.tagline}</p>
+                        <p className="mt-1 text-sm text-muted">{studio.role}</p>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
-          </div>
+          ))}
         </div>
-      </div>
-
-      {/* Credibility points as one divided strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-border">
-        {CREDIBILITY_HIGHLIGHTS.map((item) => (
-          <div key={item.id} className="py-4 sm:py-5 px-4 first:pl-0 lg:border-r lg:border-border lg:last:border-r-0">
-            <div className="space-y-1">
-              <span className="text-[10px] uppercase tracking-widest text-muted font-bold block">
-                {item.label}
-              </span>
-              <h2 className="text-sm font-bold text-fg">
-                {item.title}
-              </h2>
-            </div>
-            <p className="text-xs text-muted leading-snug line-clamp-2">
-              {item.description}
-            </p>
-          </div>
-        ))}
+        <nav aria-label="Social links" className="mt-4 -ml-3 flex gap-2 text-muted">
+          {socials.map(({ name, url }) => (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}
+              className="grid size-11 place-items-center rounded-full hover:text-fg [&_svg]:size-5">
+              <SocialIcon name={name} />
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}
