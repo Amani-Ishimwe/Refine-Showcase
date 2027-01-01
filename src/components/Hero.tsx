@@ -40,7 +40,7 @@ export default function Hero() {
                   <div className="space-y-5 pb-6">
                     {studios.map(studio => (
                       <a key={studio.name} href={studio.websiteUrl || `mailto:${profile.email}?subject=${encodeURIComponent(studio.name)}`} className="block group">
-                        <span className="font-bold group-hover:underline">{studio.name} <span className="text-sm">{studio.websiteUrl ? "Visit" : "Email"} &rarr;</span></span>
+                        <span className="font-bold group-hover:underline">{studio.name} <span className="text-sm" aria-hidden="true">&rarr;</span></span>
                         <span className="block sm:inline sm:ml-3 text-sm text-muted">{studio.category}</span>
                         <p className="mt-1 text-sm">{studio.tagline}</p>
                         <p className="mt-1 text-sm text-muted">{studio.role}</p>
