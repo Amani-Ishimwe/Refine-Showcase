@@ -5,9 +5,8 @@ import { useContent, type Entry } from '../content';
 const filters = ['All', 'Screens', 'Notes', 'Products'] as const;
 
 function Preview({ entry }: { entry: Entry }) {
-  const { profile } = useContent();
   if (entry.type === 'Products') {
-    const href = entry.url || `mailto:${profile.email}?subject=${encodeURIComponent('Question about ' + entry.title)}`;
+    const href = entry.url || 'https://cal.com/ishimwe-amani-samuel-odxmcv';
     return (
       <article aria-label={entry.title} className="pb-8 md:pb-0">
         <figure>
@@ -17,8 +16,8 @@ function Preview({ entry }: { entry: Entry }) {
         <h2 className="mt-5 text-2xl tracking-tight">{entry.title}</h2>
         <p className="mt-2 max-w-[50ch] text-muted leading-relaxed">{entry.body}</p>
         <a href={href} className="mt-5 inline-flex items-center gap-3 rounded-full bg-fg px-5 py-3 text-sm font-bold text-bg hover:opacity-80">
-          {entry.cta || (entry.url ? 'Visit ' : 'Email me about ') + entry.title}
-          <span aria-hidden="true">&nearr;</span>
+          {entry.cta || (entry.url ? 'Visit ' + entry.title : 'Book a call')}
+          <span aria-hidden="true">↗</span>
         </a>
       </article>
     );
